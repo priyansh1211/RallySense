@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+weights/
+.env
+*.mp4
+.ipynb_checkpoints/
