@@ -1,28 +1,27 @@
 # Test Plan
 
-Tiered test cases, filled in as each module is built. Findings logged to
-KNOWN_LIMITATIONS.md as they're discovered, not retroactively.
+Filled in as each module is built. Findings go to KNOWN_LIMITATIONS.md when found,
+not afterwards.
 
-## Tier 1 — Detection
-- [ ] Single person, clear frame, good lighting
-- [ ] Multiple people, partial occlusion
-- [ ] Low-light / night footage
+## Phase 1: Detection
+- [ ] Both players found in a clear frame
+- [ ] Players at the far baseline (small in the image) still found
+- [ ] Spectators and players on the next court: what gets detected?
 
-## Tier 2 — Tracking
-- [ ] Single track through full clip
-- [ ] Track ID persistence across brief occlusion
-- [ ] Track reset between sessions (no stale IDs)
+## Phase 2: Tracking and court
+- [ ] Both players keep their IDs through a full rally
+- [ ] IDs survive players crossing behind each other near the net
+- [ ] A point on the net line maps to 6.7 m from the baseline
 
-## Tier 3 — Event logic
-- [ ] Restricted-zone entry, single subject
-- [ ] Fall detection
-- [ ] Unattended object
+## Phase 3: Stats and evaluation
+- [ ] Detection recall on 200 hand-labelled frames
+- [ ] ID switches counted over one full game
+- [ ] Peak speed checked against a sprint timed by hand
 
-## Tier 4 — Agent triage
-- [ ] Correct severity classification on known event types
-- [ ] Escalation decision matches expected outcome
-- [ ] Tool-call correctness (no hallucinated tool args)
+## Phase 4: API
+- [ ] Upload a clip, get stats JSON back
+- [ ] Long video does not time out the request
+- [ ] Bad input (not a video, no court visible) gives a clear error
 
-## Tier 5 — End-to-end
-- [ ] Full pipeline on 1080p clip, real-time latency check
-- [ ] ONNX-exported model matches PyTorch output within tolerance
+## Phase 5: Report
+- [ ] Report mentions only numbers present in stats.json
