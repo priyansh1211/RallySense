@@ -1,42 +1,63 @@
 # RallySense
 
-Real-time site safety and anomaly detection system. Watches a video feed, tracks people and objects
-across frames, flags unusual events (falls, restricted-zone entry, unattended objects), and uses an
-AI agent to triage each flagged event — deciding severity, writing a human-readable incident summary,
-and deciding whether to escalate — rather than just surfacing raw detections on a dashboard.
+Turns a phone video of a badminton game into a report a player or coach can act on:
+how far each player ran, how fast they moved, where they stood, and which parts of
+the court they left open.
+
+## Why
+
+A coach can't watch every game of every club player, and professional analytics tools
+are built for broadcast matches. RallySense works from one phone on a tripod behind
+the baseline.
 
 ## Status
-🚧 Scaffolding stage. No modules implemented yet. Build order below.
 
-## Pipeline
+🚧 Being rebuilt for badminton (December 2026). No module is implemented yet.
+Each file in `src/` says what it will take in and give out.
+
+| Phase | What | Target |
+|---|---|---|
+| 1. Foundations | NMS from scratch, player detection, reading video | Dec 27, 2026 |
+| 2. Tracking and court | Two stable player IDs, pixels to court metres | Jan 10, 2027 |
+| 3. Stats and evaluation | Distance, speed, heatmap; accuracy on hand-labelled frames | Jan 24, 2027 |
+| 4. API | FastAPI in Docker, tests on every push | Jan 31, 2027 |
+| 5. Report and deploy | Coach's report from the stats, public demo | Feb 14, 2027 |
+
+Later: shuttle tracking, shots per rally, smash speed estimate, footwork.
+
+## How it fits together
+
 ```
-video feed -> detection (YOLO) -> tracking (ByteTrack) -> temporal event logic
-           -> agent triage (reasoning + tool calling) -> dashboard
-           -> ONNX export + latency benchmarking -> Docker + HF Spaces deployment
+video file -> detection (YOLO, people only) -> tracking (ByteTrack, two players)
+           -> court mapping (pixels to metres) -> stats (distance, speed, heatmap)
+           -> outputs/stats.json -> coach's report (Claude reads the stats only)
+
+api/app.py runs the whole chain for each uploaded video.
+dashboard/app.py is the demo page; it calls the API and never runs the model itself.
 ```
 
-## Build order
-1. `src/detection.py` — object/person detection
-2. `src/tracking.py` — multi-object tracking (identity persistence across frames)
-3. `src/event_logic.py` — temporal rules / anomaly flagging over tracked trajectories
-4. `src/agent.py` — LLM-based triage agent (reasoning + tool calling over flagged events)
-5. `dashboard/app.py` — Streamlit dashboard
-6. `src/export_onnx.py` — ONNX export + latency benchmarking
-7. Docker + Hugging Face Spaces deployment
+## Layout
+
+```
+main.py                   run on a video: python main.py --source game.mp4
+config/badminton.yaml     court corners, frame rate, detection settings
+src/core/                 sport-neutral: boxes, video, detection, tracking, pipeline
+src/badminton/            court mapping and stats
+src/report.py             coach's report from the stats
+api/app.py                FastAPI service
+dashboard/app.py          Streamlit demo page
+tests/                    one test file per module
+```
 
 ## Design decisions
-(One-line notes per paper/technique referenced, added as each module is built.)
 
-- Detection:
-- Tracking:
-- Event logic:
-- Agent:
+Added as each module is built, one line each with the reason.
 
-## Setup
-```bash
-pip install -r requirements.txt --break-system-packages
-python download_weights.py
-```
+## Footage
 
-## Known limitations
-See `KNOWN_LIMITATIONS.md` (populated iteratively during testing, not aspirationally).
+Development and the public demo use my own recorded games, filmed with the players'
+permission. No broadcast footage is stored in or published from this repo.
+
+## Licence
+
+AGPL-3.0, matching Ultralytics YOLO, which this project builds on.

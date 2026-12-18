@@ -1,0 +1,17 @@
+# Settings for one recorded game. Copy this file per video if the camera moves.
+
+detection:
+  model: yolov8n.pt         # standard pretrained model, downloaded automatically
+  person_class_id: 0        # "person" in the COCO classes the model was trained on
+  confidence: 0.4           # drop boxes the model is less sure of than this
+  nms_iou: 0.5              # boxes overlapping more than this count as duplicates
+
+video:
+  fps: null                 # null = read from the video file
+
+court:
+  # Pixel positions of the four court corners in this video, clicked once (phase 2).
+  # Order: far-left, far-right, near-right, near-left.
+  corners_px: null
+  length_m: 13.4
+  width_m: 6.1

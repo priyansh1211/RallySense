@@ -1,6 +1,19 @@
+# Python
 __pycache__/
 *.pyc
-weights/
-.env
-*.mp4
 .ipynb_checkpoints/
+.pytest_cache/
+
+# Secrets: API keys live in environment variables, never in the repo
+.env
+
+# Model files: downloaded automatically by Ultralytics, never committed
+weights/
+*.pt
+*.onnx
+
+# Video and results: footage stays local
+*.mp4
+*.mov
+*.avi
+outputs/

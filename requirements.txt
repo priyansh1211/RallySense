@@ -1,26 +1,15 @@
-# Core CV
+# Version 1 only. Add a line when a phase needs it, with the phase in a comment.
+
+# Detection and tracking (phases 1-2); ByteTrack comes built into ultralytics
 ultralytics==8.3.40
 opencv-python==4.10.0.84
 numpy==1.26.4
 
-# Tracking
-lap==0.5.12
-cython-bbox==0.1.5
-
-# Agent layer
-anthropic==0.40.0
-
-# Dashboard
-streamlit==1.40.2
-
-# Export / benchmarking
-onnx==1.17.0
-onnxruntime==1.20.1
-
-# Utilities
-huggingface_hub==0.26.5
+# Config
 pyyaml==6.0.2
 
-# NOTE: verify exact versions against your Colab runtime before first install —
-# pin drift is common across a multi-week build. Update this file whenever a
-# version conflict forces a change, and note why in KNOWN_LIMITATIONS.md.
+# Tests
+pytest==8.3.4
+
+# Phase 4: fastapi, uvicorn, python-multipart
+# Phase 5: anthropic, streamlit
